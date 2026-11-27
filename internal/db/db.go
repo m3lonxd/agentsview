@@ -719,7 +719,8 @@ CREATE INDEX IF NOT EXISTS idx_provider_freshness_updated_at
 // subagent runs linked to the session named by their requester field.
 // Re-parse Muse Personal sources in place; source and session identities are
 // unchanged.)
-const dataVersion = 193
+// (194: identify launched sessions from shell calls.)
+const dataVersion = 194
 
 const archiveOnlyVersionBase = 1 << 20
 
