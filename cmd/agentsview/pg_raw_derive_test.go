@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -95,6 +96,12 @@ func TestMain(m *testing.M) {
 	// Match the default daemon fixtures; replacement tests set their own versions.
 	version = "test"
 	if os.Getenv("AGENTSVIEW_TEST_REAL_CLI") == "1" {
+		if os.Getenv("AGENTSVIEW_TEST_FIXED_PRICING") == "1" {
+			// Restart fixtures exercise real syncs, which share a lock with
+			// pricing refresh. Serve fixed catalogs so a slow external fetch
+			// cannot hold that lock past the fixture's HTTP deadline.
+			http.DefaultTransport = pricingCatalogTransport{fallback: http.DefaultTransport}
+		}
 		main()
 		return
 	}
